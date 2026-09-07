@@ -47,7 +47,6 @@
       }
     },
     "error": {
-      "invalid_port": "Invalid port",
       "invalid_host": "Invalid IP address or hostname",
       "invalid_mac": "Invalid MAC address",
       "password_error": "Invalid password",
@@ -97,7 +96,6 @@
     },
     "error": {
       "invalid_host": "Invalid IP address or hostname",
-      "invalid_port": "Invalid port",
       "invalid_config_path": "Configuration file does not exist at this path"
     }
   },
