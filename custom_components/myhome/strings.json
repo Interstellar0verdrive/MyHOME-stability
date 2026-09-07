@@ -1,0 +1,289 @@
+{
+  "title": "MyHome",
+  "config": {
+    "flow_title": "MyHome {name} Gateway ({host})",
+    "step": {
+      "user": {
+        "title": "Pick your \"MyHome\" gateway",
+        "description": "Gateways found on the network are listed below. Choose \"Custom\" to enter the connection details manually.",
+        "data": {
+          "serial": "Gateway"
+        }
+      },
+      "custom": {
+        "title": "Manual gateway entry",
+        "description": "Fill out the information for your gateway",
+        "data": {
+          "address": "IP address or hostname",
+          "port": "Port",
+          "serialNumber": "MAC address",
+          "modelName": "Device type"
+        }
+      },
+      "port": {
+        "title": "Gateway's service port",
+        "description": "Provide the port used for OpenWebNet communication with the {name} gateway {host}",
+        "data": {
+          "port": "Port"
+        }
+      },
+      "password": {
+        "title": "Gateway's password",
+        "description": "Provide the OpenWebNet password for the {name} gateway {host}",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate the gateway",
+        "description": "The {name} gateway {host} rejected the stored password. Enter the current OpenWebNet password.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "ssdp_confirm": {
+        "title": "Discovered MyHome gateway",
+        "description": "Do you want to set up the {name} gateway at {host} (MAC {mac})?"
+      }
+    },
+    "error": {
+      "invalid_host": "Invalid IP address or hostname",
+      "invalid_mac": "Invalid MAC address",
+      "password_error": "Invalid password",
+      "password_retry": "Gateway refusing password negotiation, wait 60s before retrying.",
+      "password_numeric": "This gateway uses the legacy OPEN algorithm and requires a numeric password.",
+      "cannot_connect": "Cannot connect to the gateway, check the address and the port.",
+      "gateway_vanished": "The selected gateway is no longer answering, pick it again or use \"Custom\"."
+    },
+    "abort": {
+      "cannot_connect": "Cannot connect to the gateway",
+      "negotiation_refused": "The gateway refused the session negotiation",
+      "negotiation_error": "The gateway answered with an error during the session negotiation",
+      "negotiation_failed": "The session negotiation with the gateway failed",
+      "no_serial": "The discovered gateway did not announce a serial number (MAC address)",
+      "unknown": "An unknown error occurred",
+      "already_configured": "This gateway is already configured",
+      "already_in_progress": "The configuration of this gateway is already in progress",
+      "reauth_successful": "Password change successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MyHome options",
+        "description": "Connection and advanced settings. The integration is reloaded when you save.",
+        "data": {
+          "address": "IP address or hostname",
+          "port": "Port",
+          "password": "Password",
+          "config_file_path": "Configuration file path",
+          "command_worker_count": "Number of concurrent command sessions",
+          "generate_events": "Generate events in Home Assistant for each message received",
+          "idle_watchdog_sec": "Idle watchdog",
+          "probe_window_sec": "Probe window",
+          "command_timeout_sec": "Command timeout",
+          "queue_ttl_sec": "Command queue TTL",
+          "default_keepalive_minutes": "Default instant-power keep-alive"
+        },
+        "data_description": {
+          "idle_watchdog_sec": "No frame received on the monitor session for this long: a harmless probe is sent through the command session. Default 300 s (60-3600).",
+          "probe_window_sec": "The probe was sent and still nothing arrived on the monitor session: reconnect. Default 30 s (5-300).",
+          "command_timeout_sec": "How long a single command may take to be written and acknowledged before it is retried once and then dropped. Default 10 s (2-60).",
+          "queue_ttl_sec": "Commands still queued after this long are dropped instead of being sent late. Default 60 s (10-600).",
+          "default_keepalive_minutes": "Keep-alive requested from the energy meters when a sensor does not set keepalive_minutes in myhome.yaml. 0 disables it. Default 125 min (0-255)."
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Invalid IP address or hostname",
+      "invalid_config_path": "Configuration file does not exist at this path"
+    }
+  },
+  "issues": {
+    "yaml_invalid": {
+      "title": "MyHOME configuration file is invalid",
+      "description": "The integration could not load `{path}`:\n\n```\n{message}\n```\n\nFix the file and reload the MyHOME integration. No device is created until the file is valid."
+    },
+    "unknown_keys": {
+      "title": "Unknown keys in the MyHOME configuration file",
+      "description": "`{path}` contains {count} key(s) the integration does not know; they are ignored:\n\n{keys}\n\nRemove or correct them, then reload the integration. You can dismiss this notice if the keys are intentional."
+    },
+    "no_devices_for_gateway": {
+      "title": "No devices configured for this MyHOME gateway",
+      "description": "Gateway `{mac}` has no section in `{path}` (gateways found in the file: {others}), so no device was created.\n\nAdd a section for this gateway, or check that the MAC address matches, then reload the integration."
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "pushbutton_short_press": "{subtype} pressed",
+      "pushbutton_short_release": "{subtype} released after a short press",
+      "pushbutton_long_press": "{subtype} held down",
+      "pushbutton_long_press_repeat": "{subtype} still held down",
+      "pushbutton_long_release": "{subtype} released after being held",
+      "rotate_cw_slow": "{subtype} turned slowly clockwise",
+      "rotate_cw_fast": "{subtype} turned quickly clockwise",
+      "rotate_ccw_slow": "{subtype} turned slowly counter-clockwise",
+      "rotate_ccw_fast": "{subtype} turned quickly counter-clockwise"
+    },
+    "trigger_subtype": {
+      "button_0": "Button 0",
+      "button_1": "Button 1",
+      "button_2": "Button 2",
+      "button_3": "Button 3",
+      "button_4": "Button 4",
+      "button_5": "Button 5",
+      "button_6": "Button 6",
+      "button_7": "Button 7",
+      "button_8": "Button 8",
+      "button_9": "Button 9",
+      "button_10": "Button 10",
+      "button_11": "Button 11",
+      "button_12": "Button 12",
+      "button_13": "Button 13",
+      "button_14": "Button 14",
+      "button_15": "Button 15",
+      "button_16": "Button 16",
+      "button_17": "Button 17",
+      "button_18": "Button 18",
+      "button_19": "Button 19",
+      "button_20": "Button 20",
+      "button_21": "Button 21",
+      "button_22": "Button 22",
+      "button_23": "Button 23",
+      "button_24": "Button 24",
+      "button_25": "Button 25",
+      "button_26": "Button 26",
+      "button_27": "Button 27",
+      "button_28": "Button 28",
+      "button_29": "Button 29",
+      "button_30": "Button 30",
+      "button_31": "Button 31",
+      "button_32": "Button 32"
+    }
+  },
+  "entity": {
+    "button": {
+      "lock": {
+        "name": "Lock"
+      },
+      "unlock": {
+        "name": "Unlock"
+      }
+    },
+    "sensor": {
+      "power": {
+        "name": "Power"
+      },
+      "energy_today": {
+        "name": "Energy today"
+      },
+      "energy_month": {
+        "name": "Energy this month"
+      },
+      "energy_total": {
+        "name": "Energy"
+      },
+      "gateway_last_frame": {
+        "name": "Last frame"
+      },
+      "gateway_reconnects": {
+        "name": "Reconnections"
+      },
+      "gateway_commands_dropped": {
+        "name": "Commands dropped"
+      },
+      "gateway_queue_length": {
+        "name": "Command queue length"
+      }
+    },
+    "binary_sensor": {
+      "gateway_connected": {
+        "name": "Connected"
+      }
+    },
+    "event": {
+      "scenario_control": {
+        "name": "Scenario control"
+      }
+    }
+  },
+  "exceptions": {
+    "gateway_required": {
+      "message": "Specify the gateway: {count} gateways are loaded."
+    },
+    "invalid_gateway": {
+      "message": "{gateway} is not a valid MAC address."
+    },
+    "gateway_not_found": {
+      "message": "No loaded gateway with MAC address {gateway}."
+    },
+    "invalid_message": {
+      "message": "{message} is not a valid OpenWebNet command."
+    },
+    "send_failed": {
+      "message": "The gateway did not accept the command {message} (queue closed or full)."
+    },
+    "climate_no_target_temperature": {
+      "message": "No target temperature given and none known yet for {entity_id}."
+    },
+    "climate_unsupported_hvac_mode": {
+      "message": "HVAC mode {hvac_mode} is not supported by {entity_id}."
+    }
+  },
+  "services": {
+    "sync_time": {
+      "name": "Synchronize time",
+      "description": "Synchronizes the gateway clock with the Home Assistant local time.",
+      "fields": {
+        "gateway": {
+          "name": "Gateway",
+          "description": "MAC address of the gateway. Optional when only one gateway is configured."
+        }
+      }
+    },
+    "send_message": {
+      "name": "Send message",
+      "description": "Sends an arbitrary (but valid) OpenWebNet message to the gateway.",
+      "fields": {
+        "gateway": {
+          "name": "Gateway",
+          "description": "MAC address of the gateway. Optional when only one gateway is configured."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Valid OpenWebNet message, e.g. *1*1*11##."
+        }
+      }
+    },
+    "start_sending_instant_power": {
+      "name": "Start sending instant power",
+      "description": "Asks the energy meter of the targeted power sensors to send instant power updates.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "For how many minutes (1-255) the instant power updates are sent. Defaults to the sensor's keepalive_minutes."
+        }
+      }
+    },
+    "start_discovery": {
+      "name": "Start device discovery",
+      "description": "Listens to the bus for 60 seconds and writes YAML suggestions for unknown devices to myhome_discovered.yaml.",
+      "fields": {
+        "gateway": {
+          "name": "Gateway",
+          "description": "MAC address of the gateway. Optional when only one gateway is configured."
+        }
+      }
+    },
+    "stop_discovery": {
+      "name": "Stop device discovery",
+      "description": "Stops a running device discovery and writes the suggestions collected so far.",
+      "fields": {
+        "gateway": {
+          "name": "Gateway",
+          "description": "MAC address of the gateway. Optional when only one gateway is configured."
+        }
+      }
+    }
+  }
+}
