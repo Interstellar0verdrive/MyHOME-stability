@@ -1,5 +1,13 @@
 # MyHOME (Stability) — BTicino/Legrand MyHOME for Home Assistant
 
+> [!WARNING]
+> **This fork is deprecated and no longer maintained.**
+> MyHOME development now happens in the official integration, [OpenWebNet-HA/MyHOME](https://github.com/OpenWebNet-HA/MyHOME), where I contribute directly (side panel, cover calibration). Its 2.x releases carry on the stability work started here, and much more.
+>
+> **If you run this fork:** install the official MyHOME from the Home Assistant Marketplace and follow its [migration guide](https://openwebnet-ha.github.io/MyHOME/latest/migration/upgrade-from-094/). Do **not** use "Uninstall" on this fork in the Marketplace while it is in use: it also removes the integration's entry, entities and devices.
+>
+> This repository stays online only as the base for my pull requests to the official project.
+
 A custom integration for **BTicino / Legrand MyHOME** (OpenWebNet) installations,
 talking to the gateway (MyHOMEServer1, F454/F455, MH200N/MH202, ...) through the
 [`OWNd`](https://github.com/anotherjulien/OWNd) library.
@@ -13,7 +21,7 @@ Assistant releases** — sessions that detect a dead connection and reconnect on
 their own, commands that are never silently dropped, strict configuration
 validation, and closed deprecations.
 
-- Current release: **0.4.0** (7 September 2026) — see [CHANGELOG.md](CHANGELOG.md)
+- Last release: **0.5.1** (22 December 2026), the final one — see [CHANGELOG.md](CHANGELOG.md)
 - Requires **Home Assistant 2026.8.0 or newer**
 - Devices are declared in a YAML file (`myhome.yaml`); the gateway is added from the UI
 

@@ -5,6 +5,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-22
+
+### Deprecated
+
+- **This fork is deprecated and no longer maintained, and this is its last release.**
+  MyHOME development now happens in the official integration,
+  [OpenWebNet-HA/MyHOME](https://github.com/OpenWebNet-HA/MyHOME), where I contribute
+  directly. Install the official MyHOME from the Home Assistant Marketplace and follow
+  its [migration guide](https://openwebnet-ha.github.io/MyHOME/latest/migration/upgrade-from-094/).
+  Do not use "Uninstall" on this fork in the Marketplace while it is in use: it also
+  removes the integration's entry, entities and devices.
+- No code changes from 0.5.0.
+
 ## [0.5.0] - 2026-09-13
 
 A basic shutter can now be calibrated from a dialog instead of from a stopwatch, a
