@@ -3,9 +3,24 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.1] - 2026-12-22
+
+### Deprecated
+
+- **This fork is deprecated and no longer maintained, and this is its last release.**
+  MyHOME development now happens in the official integration,
+  [OpenWebNet-HA/MyHOME](https://github.com/OpenWebNet-HA/MyHOME), where I contribute
+  directly. Install the official MyHOME from the Home Assistant Marketplace and follow
+  its [migration guide](https://openwebnet-ha.github.io/MyHOME/latest/migration/upgrade-from-094/).
+  Do not use "Uninstall" on this fork in the Marketplace while it is in use: it also
+  removes the integration's entry, entities and devices.
+- No code changes from 0.5.0.
+
 ## [Unreleased]
 
-### 0.6.0 (in preparation)
+### 0.6.0 (never released)
+
+Never released here: this work continued in the official integration.
 
 The guided calibration moves out of the dialog and onto a page of its own.
 **"Profili e tapparelle"** shows every basic cover of a gateway grouped by the profile
